@@ -7,5 +7,3 @@ public class Run {
 		new MemberView().mainMenu();
 	}
 }
-
-

@@ -96,7 +96,6 @@ public class MemberView {
 	 * 사용자에게 검색할 회원의 아이디를 입력받은 후 조회 요청하는 메소드
 	 */
 	public void selectByUserId() {
-		
 		System.out.println("----- 회원 아이디로 검색 -----");
 		
 		System.out.print("검색할 회원의 아이디 : ");
@@ -104,7 +103,9 @@ public class MemberView {
 		
 		// 입력한 아이디를 회원 아이디 검색 요청시 같이 넘김
 		mc.selectByUserId(userId);
-		// SELECT * FROM 
+		// SELECT * FROM MEMBER
+		// WHERE MEMBER_ID = ?
+		
 	}
 	
 	public void selectByUserName() {
@@ -116,10 +117,9 @@ public class MemberView {
 		
 		mc.selectByUserName(keyword);
 		/*
-		 * 
 		 * SELECT * FROM MEMBER
-		 * WHERE MEMBER_NAME LIKE (%이름%);
-		 */
+		 * WHERE MEMBR_NAME LIKE ? (%이름%)
+		 *  */
 	}
 	
 	/**
@@ -149,6 +149,14 @@ public class MemberView {
 		
 		// 회원 정보 수정 요청
 		mc.updateMember(userId, newPwd, newEmail, newPhone, newAddress);
+		/*
+		 * UPDATE MEMBER
+		 * SET MEMBER_PWD = ? , 
+		 *     EMAIL = ? ,
+		 *     PHONE =? ,
+		 *     ADDRESS = ?
+		 * WHERE MEMBER_ID =? 
+		 *  */		
 	}
 	
 	/**
@@ -196,13 +204,4 @@ public class MemberView {
 		System.out.println("\n조회된 데이터는 다음과 같습니다.");
 		System.out.println(m);
 	}
-	
-	
 }
-
-
-
-
-
-
-

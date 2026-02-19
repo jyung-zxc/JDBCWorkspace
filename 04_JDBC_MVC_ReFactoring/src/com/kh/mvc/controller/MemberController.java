@@ -16,64 +16,63 @@ import com.kh.mvc.view.MemberView;
 public class MemberController {
 
 	private MemberService mService = new MemberService();
-	// private MemberView view = new MemberView();
-
+	//private MemberView view = new MemberView();
+	
 	public void insertMember(String userId, String userPwd, String userName, String gender, int age, String email,
 			String phone, String address) {
 		// 전달받은 데이터 가공처리
-		Member m = new Member(userId, userPwd, userName, gender, email, phone, address, age, null);
-
+		Member m =
+				new Member(userId, userPwd, userName, gender, email, phone, address, age, null);
+		
 		// service의 insertMember를 처리할 메서드 호출
 		int result = mService.insertMember(m);
-
+		
 		// 응답결과에 따라 사용자가 보게될 화면(View)지정
-		if (result > 0) {
+		if(result > 0) {
 			new MemberView().displaySuccess("회원 추가 성공");
-		} else {
+		}else {
 			new MemberView().displayFail("회원 추가 실패");
-		}
+		}		
 	}
 
 	public void selectAll() {
 		// SELECT -> ResultSet -> List<Mebmer>
 		List<Member> list = mService.selectAll();
-
-		if (list.isEmpty()) {
+		
+		if(list.isEmpty()) {
 			new MemberView().displayNodata("전체 조회 결과가 없습니다..");
-		} else {
+		}else {
 			new MemberView().displayList(list);
 		}
-
+		
 	}
 
-	/*
-	 * 사용자에게 검색할 회원의 아이디를 입력받은 후 조회 요청하는 메소드
-	 */
 	public void selectByUserId(String userId) {
-
-		// 서비스가 반환해주는 값?
-		/// LIST? int ? VO(MEMber)
+		
+		// 서비스가 반환해주는 결과값?
+		// List? int ? VO(Member)
 		Member m = mService.selectByUserId(userId);
-
-		if (m == null) {
-			new MemberView().displayNodata("조회된 회원이 없습니다.");
-		} else {
+		
+		if(m != null) {
 			new MemberView().displayOne(m);
+		}else {
+			new MemberView().displayNodata("검색한 회원과 일치하는 데이터가 없습니다..");
 		}
-
+		
 	}
 
 	public void selectByUserName(String keyword) {
 		List<Member> list = mService.selectByUserName(keyword);
-
-	    if (list.isEmpty()) {
-	        new MemberView().displayNodata("조회된 회원이 없습니다.");
-	    } else {
-	        new MemberView().displayList(list); 
-	    }
+		
+		if(list.isEmpty()) {
+			new MemberView().displayNodata("검색결과가 없습니다..");
+		}else {
+			new MemberView().displayList(list);
+		}
 	}
 
 	public void updateMember(String userId, String newPwd, String newEmail, String newPhone, String newAddress) {
+		
 		Member m = new Member();
 		m.setMemberId(userId);
 		m.setMemberPwd(newPwd);
@@ -86,18 +85,19 @@ public class MemberController {
 		if(result > 0) {
 			new MemberView().displaySuccess("정보변경 성공!");
 		}else {
-			new MemberView().displayFail("정보변경 실패");
+			new MemberView().displayFail("정보변경 실패..");
 		}
 	}
 
 	public void deleteMember(String userId) {
 		int result = mService.deleteMember(userId);
-
-	    if(result > 0) {
-	        new MemberView().displaySuccess("회원 탈퇴 성공!");
-	    } else {
-	        new MemberView().displayFail("회원 탈퇴 실패 또는 회원이 존재하지 않습니다.");
-	    }
+		
+		if(result > 0) {
+			new MemberView().displaySuccess("성공적으로 삭제했슴니다");
+		}else {
+			new MemberView().displayFail("삭제실패..");
+		}
+		
 	}
 
 }

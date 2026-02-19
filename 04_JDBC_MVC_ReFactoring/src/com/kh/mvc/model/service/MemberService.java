@@ -17,24 +17,25 @@ import com.kh.mvc.model.vo.Member;
  *  - 처리결과값을 컨트롤러에게 반환해주는 역할을 한다.
  *  */
 public class MemberService {
-
+	
 	private MemberDao mDao = new MemberDao();
 
 	public int insertMember(Member m) {
 		// Connection 객체 생성
-		int result = 0;
+		int result =0;
 		try {
-			Connection conn = DriverManager.getConnection("jdbc:oracle:thin:@localhost:1521:xe", "JDBC", "JDBC");
+			Connection conn = DriverManager
+						.getConnection("jdbc:oracle:thin:@localhost:1521:xe","JDBC","JDBC");
 			conn.setAutoCommit(false);
-
+			
 			result = mDao.insertMember(conn, m);
-
-			if (result > 0) {
+			
+			if(result > 0) {
 				conn.commit();
-			} else {
+			}else {
 				conn.rollback();
 			}
-
+			
 			conn.close();
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -54,7 +55,6 @@ public class MemberService {
 		Member m = mDao.selectByUserId(conn, userId);
 		close(conn);
 		return m;
-
 	}
 
 	public List<Member> selectByUserName(String keyword) {
@@ -67,13 +67,14 @@ public class MemberService {
 	public int updateMember(Member m) {
 		Connection conn = getConnection();
 		int result = mDao.updateMember(conn, m);
+		
 		if(result > 0) {
 			commit(conn);
 		}else {
 			rollback(conn);
 		}
 		close(conn);
-		return result;
+		return result;		
 	}
 
 	public int deleteMember(String userId) {
